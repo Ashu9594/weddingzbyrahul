@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0d0b0a" />
-  <meta property="og:title" content="Ashutosh &amp; Priyanka · #PriyAsh" />
-  <meta property="og:description" content="Our engagement, our pre-wedding and the story so far." />
+  <meta property="og:title" content="Weddingz by Rahul · Wedding Photography" />
+  <meta property="og:description" content="Weddings, pre-wedding, couples and portraits. Shot on Canon full-frame." />
   <meta property="og:image" content="https://ashu9594.github.io/weddingzbyrahul/images/us/beach-04.jpg" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230d0b0a%22/%3E%3Ctext x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23c9a46a%22 font-family=%22Georgia%22%3EP%3C/text%3E%3C/svg%3E" />
-  <title>Ashutosh &amp; Priyanka · #PriyAsh</title>
-  <meta name="description" content="Ashutosh &amp; Priyanka: our engagement, our pre-wedding and the story so far. #PriyAsh" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230d0b0a%22/%3E%3Ctext x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23c9a46a%22 font-family=%22Georgia%22%3ER%3C/text%3E%3C/svg%3E" />
+  <title>Weddingz by Rahul · Wedding Photography</title>
+  <meta name="description" content="Wedding, pre-wedding, couple and portrait photography by Rahul. Shot on Canon full-frame." />
   <meta name="referrer" content="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,9 +22,9 @@
   <!-- ============ PRELOADER ============ -->
   <div class="loader" ref="loader">
     <div class="loader__inner">
-      <p class="loader__eyebrow"><span>Ashutosh &amp; Priyanka</span></p>
+      <p class="loader__eyebrow"><span>Weddingz by</span></p>
       <h1 class="loader__name">
-        <span v-for="(c, i) in '#PriyAsh'" :key="i" class="loader__char">{{ c }}</span>
+        <span v-for="(c, i) in 'RAHUL'" :key="i" class="loader__char">{{ c }}</span>
       </h1>
       <div class="loader__bar"><i ref="loaderBar"></i></div>
       <p class="loader__count">{{ loadPct }}<small>%</small></p>
@@ -40,12 +40,12 @@
   <!-- ============ NAV ============ -->
   <header class="nav" :class="{ 'nav--hidden': navHidden, 'nav--solid': navSolid }">
     <a href="#top" class="nav__logo" @click.prevent="go('#top')">
-      Ashutosh <em>&amp;</em> Priyanka
+      <em>Weddingz</em> by Rahul
     </a>
     <nav class="nav__links">
       <a v-for="l in links" :key="l.href" :href="l.href" @click.prevent="go(l.href)" class="hover-line">{{ l.label }}</a>
     </nav>
-    <a class="btn btn--ghost magnetic" href="#story" @click.prevent="go('#story')">Our story</a>
+    <a class="btn btn--ghost magnetic" :href="igLink" target="_blank" rel="noopener">Book a date</a>
     <button class="nav__burger" @click="menuOpen = !menuOpen" :class="{ open: menuOpen }" aria-label="Menu"><i></i><i></i></button>
   </header>
 
@@ -66,15 +66,15 @@
       </div>
 
       <div class="hero__content">
-        <p class="eyebrow hero__eyebrow">Ashutosh &amp; Priyanka · #PriyAsh</p>
+        <p class="eyebrow hero__eyebrow">Wedding &amp; Portrait Photographer</p>
         <h1 class="hero__title">
           <span class="line"><span class="split">Love, framed</span></span>
           <span class="line"><span class="split"><em>forever.</em></span></span>
         </h1>
-        <p class="hero__sub">Our engagement, our pre-wedding, and all the little moments in between. Here's our story so far.</p>
+        <p class="hero__sub">Honest, cinematic photographs of the days you'll want to live again. Shot on Canon full-frame.</p>
         <div class="hero__cta">
-          <a class="btn btn--gold magnetic" href="#story" @click.prevent="go('#story')">Our story</a>
-          <a class="btn btn--ghost magnetic" href="#work" @click.prevent="go('#work')">See the gallery</a>
+          <a class="btn btn--gold magnetic" href="#work" @click.prevent="go('#work')">View the work</a>
+          <a class="btn btn--ghost magnetic" :href="igLink" target="_blank" rel="noopener">Message on Instagram</a>
         </div>
       </div>
 
@@ -90,7 +90,7 @@
     <section class="marquee" aria-hidden="true">
       <div class="marquee__track" ref="marquee">
         <span v-for="n in 2" :key="n" class="marquee__group">
-          <template v-for="w in ['Ashutosh','Priyanka','Engagement','Pre-Wedding','#PriyAsh','Forever']" :key="w">
+          <template v-for="w in ['Weddings','Engagements','Pre-Wedding','Couples','Portraits','Haldi','Sangeet']" :key="w">
             <b>{{ w }}</b><i>✦</i>
           </template>
         </span>
@@ -100,13 +100,13 @@
     <!-- ============ OUR STORY: ASHUTOSH & PRIYANKA ============ -->
     <section class="story" id="story">
       <div class="story__intro">
-        <p class="eyebrow eyebrow--center reveal-up">Our story · #PriyAsh</p>
+        <p class="eyebrow eyebrow--center reveal-up">Featured story</p>
         <h2 class="story__names">
           <span class="line"><span class="split-scroll">Ashutosh</span></span>
           <span class="line story__amp"><span class="split-scroll"><em>&amp;</em></span></span>
           <span class="line"><span class="split-scroll">Priyanka</span></span>
         </h2>
-        <p class="story__lede reveal-up">From a ring under the marigolds to running barefoot into the sea, this is our story so far.</p>
+        <p class="story__lede reveal-up">An engagement under the marigolds and a pre-wedding by the sea. One couple, two chapters.</p>
       </div>
 
       <!-- Chapter 1: Engagement -->
@@ -115,7 +115,7 @@
           <span class="chapter__no">01</span>
           <div>
             <h3 class="chapter__title reveal-up">The <em>Engagement</em></h3>
-            <p class="chapter__sub reveal-up">Ring ceremony · Ashutosh &amp; Priyanka</p>
+            <p class="chapter__sub reveal-up">Ring ceremony</p>
           </div>
         </div>
         <div class="mosaic">
@@ -142,7 +142,7 @@
             <div class="fan__inner"><img :src="src(p)" :alt="p.date" /><figcaption>{{ p.date }}</figcaption></div>
           </figure>
         </div>
-        <p class="fan__hint">#PriyAsh</p>
+        <p class="fan__hint">Swipe through the story</p>
       </div>
     </section>
 
@@ -157,9 +157,9 @@
         </figure>
       </div>
       <div class="about__text">
-        <p class="eyebrow reveal-up">The photographer</p>
+        <p class="eyebrow reveal-up">About</p>
         <p class="about__lead scrub-words">
-          Rahul, of @weddingzbyrahul, is a wedding and portrait photographer who shoots on Canon full-frame. His work is about honest, unposed moments: the glance before the vows, the laugh nobody planned, the light at golden hour. The portfolio on this page is his.
+          I'm Rahul, a photographer who believes the best pictures aren't posed. They're felt. The glance before the vows, the laugh nobody planned, the light at golden hour. I'm there to catch them, quietly, and give them back to you as photographs you'll keep for a lifetime.
         </p>
         <div class="stats">
           <div class="stat" v-for="s in stats" :key="s.label">
@@ -173,7 +173,7 @@
     <!-- ============ HORIZONTAL SHOWCASE ============ -->
     <section class="showcase" id="stories" ref="showcase">
       <div class="showcase__head">
-        <p class="eyebrow">From @weddingzbyrahul</p>
+        <p class="eyebrow">Selected Frames</p>
         <h2 class="display">Stories in <em>light</em></h2>
       </div>
       <div class="showcase__track" ref="track">
@@ -183,8 +183,8 @@
           <figcaption><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ p.cat }} <i>{{ p.date }}</i></figcaption>
         </figure>
         <div class="showcase__end">
-          <p>More of Rahul's work is on Instagram.</p>
-          <a class="btn btn--gold magnetic" :href="igLink" target="_blank" rel="noopener">@weddingzbyrahul ↗</a>
+          <p>Every wedding is a different film.</p>
+          <a class="btn btn--gold magnetic" href="#work" @click.prevent="go('#work')">See the full gallery</a>
         </div>
       </div>
     </section>
@@ -214,18 +214,35 @@
       </transition-group>
     </section>
 
+    <!-- ============ SERVICES ============ -->
+    <section class="services" id="services">
+      <p class="eyebrow reveal-up">What I shoot</p>
+      <h2 class="display reveal-up">Services</h2>
+      <ul class="services__list">
+        <li v-for="(s, i) in services" :key="s.title" class="service" @mouseenter="hoverService = i" @mouseleave="hoverService = -1">
+          <span class="service__no">0{{ i + 1 }}</span>
+          <h3 class="service__title">{{ s.title }}</h3>
+          <p class="service__desc">{{ s.desc }}</p>
+          <span class="service__arrow">→</span>
+        </li>
+      </ul>
+      <div class="service__peek" :class="{ show: hoverService > -1 }" ref="peek">
+        <img v-for="(s, i) in services" :key="s.title" :class="{ on: hoverService === i }" :src="src(s.photo)" @error="fallback($event, s.photo)" alt="" />
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact">
       <div class="contact__bg parallax" data-speed="0.2">
         <img :src="src(story.prewedding[1])" alt="" />
       </div>
       <div class="contact__inner">
-        <p class="eyebrow reveal-up">With love</p>
+        <p class="eyebrow reveal-up">Now booking</p>
         <h2 class="contact__title">
-          <span class="line"><span class="split-scroll">Ashutosh</span></span>
-          <span class="line"><span class="split-scroll"><em>&amp; Priyanka</em></span></span>
+          <span class="line"><span class="split-scroll">Let's tell</span></span>
+          <span class="line"><span class="split-scroll"><em>your story.</em></span></span>
         </h2>
-        <p class="contact__sub reveal-up">Thank you for being part of our story. The portfolio photographs on this page are by Rahul, and you can find more of his work on Instagram.</p>
+        <p class="contact__sub reveal-up">Send your date, venue and a little about the two of you on Instagram, and I'll get back to you.</p>
         <a class="btn btn--gold btn--big magnetic reveal-up" :href="igLink" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
           @weddingzbyrahul
@@ -235,11 +252,11 @@
   </main>
 
   <footer class="footer">
-    <div class="footer__big">#Priy<em>Ash</em></div>
+    <div class="footer__big">Weddingz <em>by</em> Rahul</div>
     <div class="footer__row">
-      <span>© {{ year }} Ashutosh &amp; Priyanka</span>
-      <span>Portfolio photography © @weddingzbyrahul</span>
-      <a :href="igLink" target="_blank" rel="noopener" class="hover-line">Rahul on Instagram ↗</a>
+      <span>© {{ year }} Weddingz by Rahul</span>
+      <span>Canon Full-Frame · Quality service</span>
+      <a :href="igLink" target="_blank" rel="noopener" class="hover-line">Instagram ↗</a>
       <a href="#top" @click.prevent="go('#top')" class="hover-line">Back to top ↑</a>
     </div>
   </footer>
