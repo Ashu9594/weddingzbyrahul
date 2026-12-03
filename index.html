@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0b0a" />
+  <meta property="og:title" content="Ashutosh &amp; Priyanka · #PriyAsh" />
+  <meta property="og:description" content="Our engagement, our pre-wedding and the story so far." />
+  <meta property="og:image" content="https://ashu9594.github.io/priyash/images/us/beach-04.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230d0b0a%22/%3E%3Ctext x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23c9a46a%22 font-family=%22Georgia%22%3EP%3C/text%3E%3C/svg%3E" />
+  <title>Ashutosh &amp; Priyanka · #PriyAsh</title>
+  <meta name="description" content="Ashutosh &amp; Priyanka: our engagement, our pre-wedding and the story so far. #PriyAsh" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app" v-cloak>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="loader" ref="loader">
+    <div class="loader__inner">
+      <p class="loader__eyebrow"><span>Ashutosh &amp; Priyanka</span></p>
+      <h1 class="loader__name">
+        <span v-for="(c, i) in '#PriyAsh'" :key="i" class="loader__char">{{ c }}</span>
+      </h1>
+      <div class="loader__bar"><i ref="loaderBar"></i></div>
+      <p class="loader__count">{{ loadPct }}<small>%</small></p>
+    </div>
+    <div class="loader__panel loader__panel--a"></div>
+    <div class="loader__panel loader__panel--b"></div>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" ref="cursor"><span>{{ cursorLabel }}</span></div>
+  <div class="grain"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" :class="{ 'nav--hidden': navHidden, 'nav--solid': navSolid }">
+    <a href="#top" class="nav__logo" @click.prevent="go('#top')">
+      Ashutosh <em>&amp;</em> Priyanka
+    </a>
+    <nav class="nav__links">
+      <a v-for="l in links" :key="l.href" :href="l.href" @click.prevent="go(l.href)" class="hover-line">{{ l.label }}</a>
+    </nav>
+    <a class="btn btn--ghost magnetic" href="#story" @click.prevent="go('#story')">Our story</a>
+    <button class="nav__burger" @click="menuOpen = !menuOpen" :class="{ open: menuOpen }" aria-label="Menu"><i></i><i></i></button>
+  </header>
+
+  <transition name="menu">
+    <div class="menu" v-if="menuOpen">
+      <a v-for="(l, i) in links" :key="l.href" :href="l.href" @click.prevent="go(l.href); menuOpen=false" :style="{ transitionDelay: (i*60)+'ms' }">{{ l.label }}</a>
+    </div>
+  </transition>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__slides">
+        <div v-for="(p, i) in heroList" :key="p.file" class="hero__slide" :class="{ active: i === heroIndex }">
+          <img :src="src(p)" @error="fallback($event, p)" alt="" />
+        </div>
+        <div class="hero__shade"></div>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow">Ashutosh &amp; Priyanka · #PriyAsh</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="split">Love, framed</span></span>
+          <span class="line"><span class="split"><em>forever.</em></span></span>
+        </h1>
+        <p class="hero__sub">Our engagement, our pre-wedding, and all the little moments in between. Here's our story so far.</p>
+        <div class="hero__cta">
+          <a class="btn btn--gold magnetic" href="#story" @click.prevent="go('#story')">Our story</a>
+          <a class="btn btn--ghost magnetic" href="#work" @click.prevent="go('#work')">See the gallery</a>
+        </div>
+      </div>
+
+      <div class="hero__counter">
+        <span class="hero__num">{{ String(heroIndex + 1).padStart(2, '0') }}</span>
+        <span class="hero__track"><i :style="{ transform: 'scaleX(' + ((heroIndex + 1) / heroList.length) + ')' }"></i></span>
+        <span>{{ String(heroList.length).padStart(2, '0') }}</span>
+      </div>
+      <div class="hero__scroll"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track" ref="marquee">
+        <span v-for="n in 2" :key="n" class="marquee__group">
+          <template v-for="w in ['Ashutosh','Priyanka','Engagement','Pre-Wedding','#PriyAsh','Forever']" :key="w">
+            <b>{{ w }}</b><i>✦</i>
+          </template>
+        </span>
+      </div>
+    </section>
+
+    <!-- ============ OUR STORY: ASHUTOSH & PRIYANKA ============ -->
+    <section class="story" id="story">
+      <div class="story__intro">
+        <p class="eyebrow eyebrow--center reveal-up">Our story · #PriyAsh</p>
+        <h2 class="story__names">
+          <span class="line"><span class="split-scroll">Ashutosh</span></span>
+          <span class="line story__amp"><span class="split-scroll"><em>&amp;</em></span></span>
+          <span class="line"><span class="split-scroll">Priyanka</span></span>
+        </h2>
+        <p class="story__lede reveal-up">From a ring under the marigolds to running barefoot into the sea, this is our story so far.</p>
+      </div>
+
+      <!-- Chapter 1: Engagement -->
+      <div class="chapter">
+        <div class="chapter__label">
+          <span class="chapter__no">01</span>
+          <div>
+            <h3 class="chapter__title reveal-up">The <em>Engagement</em></h3>
+            <p class="chapter__sub reveal-up">Ring ceremony · Ashutosh &amp; Priyanka</p>
+          </div>
+        </div>
+        <div class="mosaic">
+          <figure v-for="(p, i) in story.engagement" :key="p.file" class="mosaic__item"
+                  @click="openLightbox(photos.indexOf(p))" @mouseenter="cursorLabel='View'" @mouseleave="cursorLabel=''">
+            <div class="mosaic__media"><img :src="src(p)" :alt="p.date" loading="lazy" decoding="async" /></div>
+            <figcaption><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ p.date }}</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Chapter 2: Pre-wedding (pinned card fan) -->
+      <div class="fan" ref="fan">
+        <div class="chapter__label fan__label">
+          <span class="chapter__no">02</span>
+          <div>
+            <h3 class="chapter__title">The <em>Pre-Wedding</em></h3>
+            <p class="chapter__sub">By the sea, and in the woods</p>
+          </div>
+        </div>
+        <div class="fan__stage">
+          <figure v-for="(p, i) in story.prewedding" :key="p.file" class="fan__card"
+                  @click="openLightbox(photos.indexOf(p))" @mouseenter="cursorLabel='View'" @mouseleave="cursorLabel=''">
+            <div class="fan__inner"><img :src="src(p)" :alt="p.date" /><figcaption>{{ p.date }}</figcaption></div>
+          </figure>
+        </div>
+        <p class="fan__hint">#PriyAsh</p>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="about__imgs">
+        <figure class="about__img about__img--a parallax" data-speed="-0.12">
+          <img :src="src(photos[5])" @error="fallback($event, photos[5])" alt="Couple portrait" />
+        </figure>
+        <figure class="about__img about__img--b parallax" data-speed="0.18">
+          <img :src="src(photos[12])" @error="fallback($event, photos[12])" alt="Wedding moment" />
+        </figure>
+      </div>
+      <div class="about__text">
+        <p class="eyebrow reveal-up">The photographer</p>
+        <p class="about__lead scrub-words">
+          Rahul, of @weddingzbyrahul, is a wedding and portrait photographer who shoots on Canon full-frame. His work is about honest, unposed moments: the glance before the vows, the laugh nobody planned, the light at golden hour. The portfolio on this page is his.
+        </p>
+        <div class="stats">
+          <div class="stat" v-for="s in stats" :key="s.label">
+            <span class="stat__num"><span class="count" :data-to="s.value">0</span>{{ s.suffix }}</span>
+            <span class="stat__label">{{ s.label }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HORIZONTAL SHOWCASE ============ -->
+    <section class="showcase" id="stories" ref="showcase">
+      <div class="showcase__head">
+        <p class="eyebrow">From @weddingzbyrahul</p>
+        <h2 class="display">Stories in <em>light</em></h2>
+      </div>
+      <div class="showcase__track" ref="track">
+        <figure v-for="(p, i) in showcaseList" :key="p.file" class="showcase__card" :class="{ wide: p.w > p.h }"
+                @click="openLightbox(photos.indexOf(p))" @mouseenter="cursorLabel='View'" @mouseleave="cursorLabel=''">
+          <div class="showcase__media"><img :src="src(p)" @error="fallback($event, p)" :alt="p.cat + ', ' + p.date" loading="lazy" decoding="async" /></div>
+          <figcaption><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ p.cat }} <i>{{ p.date }}</i></figcaption>
+        </figure>
+        <div class="showcase__end">
+          <p>More of Rahul's work is on Instagram.</p>
+          <a class="btn btn--gold magnetic" :href="igLink" target="_blank" rel="noopener">@weddingzbyrahul ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="work" id="work">
+      <div class="work__head">
+        <div>
+          <p class="eyebrow reveal-up">Portfolio</p>
+          <h2 class="display reveal-up">The <em>gallery</em></h2>
+        </div>
+        <div class="filters">
+          <button v-for="c in categories" :key="c" class="filter" :class="{ active: filter === c }" @click="setFilter(c)">
+            {{ c }} <sup>{{ countFor(c) }}</sup>
+          </button>
+        </div>
+      </div>
+
+      <transition-group name="grid" tag="div" class="grid" ref="grid">
+        <figure v-for="p in filtered" :key="p.file" class="tile" :style="{ aspectRatio: p.w + '/' + p.h }"
+                @click="openLightbox(photos.indexOf(p))" @mousemove="tilt($event)" @mouseleave="untilt($event); cursorLabel=''" @mouseenter="cursorLabel='Open'">
+          <div class="tile__inner">
+            <img :src="src(p)" @error="fallback($event, p)" :alt="p.cat + ', ' + p.date" loading="lazy" decoding="async" />
+            <figcaption><b>{{ p.cat }}</b><span>{{ p.date }}</span></figcaption>
+          </div>
+        </figure>
+      </transition-group>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__bg parallax" data-speed="0.2">
+        <img :src="src(story.prewedding[1])" alt="" />
+      </div>
+      <div class="contact__inner">
+        <p class="eyebrow reveal-up">With love</p>
+        <h2 class="contact__title">
+          <span class="line"><span class="split-scroll">Ashutosh</span></span>
+          <span class="line"><span class="split-scroll"><em>&amp; Priyanka</em></span></span>
+        </h2>
+        <p class="contact__sub reveal-up">Thank you for being part of our story. The portfolio photographs on this page are by Rahul, and you can find more of his work on Instagram.</p>
+        <a class="btn btn--gold btn--big magnetic reveal-up" :href="igLink" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          @weddingzbyrahul
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__big">#Priy<em>Ash</em></div>
+    <div class="footer__row">
+      <span>© {{ year }} Ashutosh &amp; Priyanka</span>
+      <span>Portfolio photography © @weddingzbyrahul</span>
+      <a :href="igLink" target="_blank" rel="noopener" class="hover-line">Rahul on Instagram ↗</a>
+      <a href="#top" @click.prevent="go('#top')" class="hover-line">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <transition name="lb">
+    <div class="lightbox" v-if="lbIndex > -1" @click.self="closeLightbox" @touchstart.passive="touchStart" @touchend="touchEnd">
+      <button class="lb__close" @click="closeLightbox" aria-label="Close">✕</button>
+      <button class="lb__nav lb__prev" @click="step(-1)" aria-label="Previous">←</button>
+      <figure class="lb__figure">
+        <transition :name="lbDir > 0 ? 'slide-l' : 'slide-r'" mode="out-in">
+          <img :key="photos[lbIndex].file" :src="src(photos[lbIndex])" @error="fallback($event, photos[lbIndex])" alt="" />
+        </transition>
+        <figcaption>{{ photos[lbIndex].cat }} · {{ photos[lbIndex].date }} <span>{{ lbIndex + 1 }} / {{ photos.length }}</span></figcaption>
+      </figure>
+      <button class="lb__nav lb__next" @click="step(1)" aria-label="Next">→</button>
+    </div>
+  </transition>
+</div>
+
+<script src="photos.js"></script>
+<script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
