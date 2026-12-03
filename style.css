@@ -148,8 +148,8 @@ em { font-style: italic; color: var(--gold-2); }
   transition: opacity 0s 1.4s, clip-path 0s 1.4s;
 }
 .hero__slide.active { opacity: 1; clip-path: inset(0 0 0 0); z-index: 2; transition: clip-path 1.4s var(--ease); }
-.hero__slide img { transform: scale(1.25); transition: transform 7s linear; object-position: center 30%; }
-.hero__slide.active img { transform: scale(1.04); }
+.hero__slide img { transform: scale(1.08); transition: transform 6s cubic-bezier(.25,.1,.25,1); }
+.hero__slide.active img { transform: scale(1); }
 .hero__shade {
   position: absolute; inset: 0; z-index: 3;
   background:
@@ -449,7 +449,6 @@ a, button, figure { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 860px) {
   .hero__content { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   .hero__cta .btn { flex: 1 1 auto; justify-content: center; }
-  .hero__slide img { object-position: center 40%; }
   .work__head { margin-bottom: 36px; }
   .filters { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 6px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
