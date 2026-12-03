@@ -131,6 +131,7 @@ createApp({
         .from('.hero .split', { yPercent: 115, rotate: 3, duration: 1.4, stagger: .12, ease: 'expo.out' }, '-=1.8')
         .from(['.hero__eyebrow', '.hero__sub', '.hero__cta', '.hero__counter', '.hero__scroll'], { y: 30, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out' }, '-=1.1')
         .from('.nav', { yPercent: -100, opacity: 0, duration: 1, ease: 'expo.out' }, '<');
+      window.__introTL = tl;
       if (reduceMotion) tl.progress(1);
     },
     startHeroTimer() {
@@ -140,7 +141,7 @@ createApp({
       }, 5200);
     },
     initSmoothScroll() {
-      if (reduceMotion) return;
+      if (reduceMotion || typeof Lenis === 'undefined') return;
       this.lenis = new Lenis({ duration: 1.25, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
       this.lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(t => this.lenis.raf(t * 1000));
