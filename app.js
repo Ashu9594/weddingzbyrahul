@@ -4,6 +4,14 @@ gsap.registerPlugin(ScrollTrigger);
 const story = window.OUR_STORY || { engagement: [], prewedding: [] };
 const photos = [...window.PHOTOS, ...story.engagement, ...story.prewedding];
 const pick = (...idx) => idx.map(i => photos[i]).filter(Boolean);
+const byFile = (...files) => files.map(f => photos.find(p => p.file === f)).filter(Boolean);
+const isPhone = window.matchMedia('(max-width: 860px)').matches;
+// Opening slideshow: wide photos on computers, tall photos on phones, so nothing
+// gets cropped hard or stretched past its real size. `pos` = which part stays in frame.
+const HERO_POS = { 'p09.webp': '12% center', 'p15.webp': 'center 78%', 'us/beach-04.jpg': 'center 40%', 'p11.webp': 'center 60%' };
+const heroSet = isPhone
+  ? byFile('us/beach-02.jpg', 'p09.webp', 'p20.webp', 'p16.webp', 'p21.webp', 'p10.webp', 'us/beach-01.jpg')
+  : byFile('us/beach-04.jpg', 'p15.webp', 'p11.webp', 'p31.jpg', 'p37.jpg', 'p40.jpg', 'p45.jpg');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -13,7 +21,7 @@ createApp({
     return {
       photos,
       story,
-      heroPhotos: [story.prewedding[7], ...pick(9, 7, 17, 20, 22, 23)].filter(Boolean),
+      heroPhotos: heroSet,
       showcasePhotos: pick(0, 1, 5, 9, 12, 14, 17, 18, 21),
       heroIndex: 0,
       loadPct: 0,
@@ -65,6 +73,7 @@ createApp({
   },
   methods: {
     src(p) { return 'images/' + p.file; },
+    heroPos(p) { return HERO_POS[p.file] || 'center 45%'; },
     fallback(e, p) {
       const img = e.target;
       if (!img.dataset.fb && p.ig) {           // 1st failure: try the Instagram copy
@@ -127,7 +136,7 @@ createApp({
         .to('.loader__panel--a', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '-=.1')
         .to('.loader__panel--b', { yPercent: 100, duration: 1.1, ease: 'expo.inOut' }, '<')
         .add(() => { this.$refs.loader.style.display = 'none'; this.startHeroTimer(); })
-        .from('.hero__slide.active img', { scale: 1.5, duration: 2, ease: 'expo.out' }, '-=1')
+        .from('.hero__slide.active img', { scale: 1.12, duration: 2, ease: 'expo.out' }, '-=1')
         .from('.hero .split', { yPercent: 115, rotate: 3, duration: 1.4, stagger: .12, ease: 'expo.out' }, '-=1.8')
         .from(['.hero__eyebrow', '.hero__sub', '.hero__cta', '.hero__counter', '.hero__scroll'], { y: 30, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out' }, '-=1.1')
         .from('.nav', { yPercent: -100, opacity: 0, duration: 1, ease: 'expo.out' }, '<');
