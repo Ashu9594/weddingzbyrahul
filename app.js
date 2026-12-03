@@ -13,29 +13,30 @@ createApp({
     return {
       photos,
       story,
-      heroPhotos: [story.prewedding[7], story.engagement[9], story.prewedding[1], story.engagement[0], story.prewedding[2], story.prewedding[0]].filter(Boolean),
+      heroPhotos: [story.prewedding[7], ...pick(9, 7, 17, 20, 22, 23)].filter(Boolean),
       showcasePhotos: pick(0, 1, 5, 9, 12, 14, 17, 18, 21),
       heroIndex: 0,
       loadPct: 0,
       filter: 'All',
       categories: ['All', 'Engagement', 'Pre-Wedding', 'Weddings', 'Couples', 'Portraits'],
       links: [
-        { label: 'Our Story', href: '#story' },
-        { label: 'Photographer', href: '#about' },
+        { label: 'Stories', href: '#story' },
+        { label: 'About', href: '#about' },
         { label: 'Gallery', href: '#work' },
-        { label: 'Thank you', href: '#contact' },
+        { label: 'Services', href: '#services' },
+        { label: 'Contact', href: '#contact' },
       ],
       stats: [
-        { value: 111, suffix: '+', label: 'Posts' },
+        { value: 111, suffix: '+', label: 'Stories posted' },
         { value: 2600, suffix: '+', label: 'Followers' },
-        { value: 2019, suffix: '', label: 'Posting since' },
+        { value: 2019, suffix: '', label: 'Shooting since' },
       ],
       services: [
-        { title: 'Weddings', img: 15, desc: 'Full-day coverage of the rituals, the people and the little in-between moments, told as one story.' },
-        { title: 'Pre-Wedding', img: 2, desc: 'A relaxed shoot at a place that means something to you, before the big day arrives.' },
-        { title: 'Couples', img: 12, desc: 'Natural, unposed portraits of the two of you, for anniversaries, engagements or just because.' },
-        { title: 'Portraits', img: 10, desc: 'Editorial-style portraits with soft light and real expression.' },
-        { title: 'Celebrations', img: 21, desc: 'Haldi, sangeet, baby showers and family functions, captured with the same care.' },
+        { title: 'Weddings', photo: photos[15], desc: 'Full-day coverage of the rituals, the people and the little in-between moments, told as one story.' },
+        { title: 'Engagements', photo: story.engagement[0] || photos[2], desc: 'Ring ceremonies and the first official moments as a couple, captured with care.' },
+        { title: 'Pre-Wedding', photo: story.prewedding[0] || photos[2], desc: 'A relaxed shoot at a place that means something to you, before the big day arrives.' },
+        { title: 'Couples & Portraits', photo: photos[10], desc: 'Natural, unposed portraits for anniversaries, birthdays or just because.' },
+        { title: 'Celebrations', photo: photos[21], desc: 'Haldi, sangeet, baby showers and family functions, captured with the same care.' },
       ],
       hoverService: -1,
       missing: {},
@@ -162,8 +163,12 @@ createApp({
       const c = this.$refs.cursor;
       const xTo = gsap.quickTo(c, 'x', { duration: .45, ease: 'power3' });
       const yTo = gsap.quickTo(c, 'y', { duration: .45, ease: 'power3' });
+      const peek = this.$refs.peek;
+      const px = gsap.quickTo(peek, 'x', { duration: .7, ease: 'power3' });
+      const py = gsap.quickTo(peek, 'y', { duration: .7, ease: 'power3' });
       window.addEventListener('mousemove', e => {
         xTo(e.clientX); yTo(e.clientY);
+        px(e.clientX + 30); py(e.clientY - 165);
       });
       document.querySelectorAll('.magnetic').forEach(el => {
         el.addEventListener('mousemove', e => {
@@ -241,6 +246,7 @@ createApp({
       });
 
       // services rows slide in
+      gsap.from('.service', { x: -40, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.services__list', start: 'top 80%' } });
     },
     initShowcase() {
       const mm = gsap.matchMedia();
